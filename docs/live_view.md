@@ -53,7 +53,7 @@ end
 
 Add this to your **existing browser pipeline**, after `:fetch_session`,
 `:protect_from_forgery` and `:put_secure_browser_headers`. Use that pipeline for
-protected HTML and browser JSON too:
+protected HTML and session-based JSON routes:
 
 ```elixir
 plug AshTailscale.Plug

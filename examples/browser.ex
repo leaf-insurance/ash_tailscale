@@ -54,6 +54,17 @@ defmodule AshTailscale.Example.Router do
     plug(AshTailscale.Plug)
   end
 
+  pipeline :api do
+    plug(:accepts, ["json"])
+    plug(AshTailscale.Example.APIRequest)
+    plug(AshTailscale.Plug)
+  end
+
+  scope "/api" do
+    pipe_through(:api)
+    post("/reports", AshTailscale.Example.APIController, :create)
+  end
+
   scope "/" do
     pipe_through(:browser)
     get("/", AshTailscale.Example.Controller, :index)

@@ -22,6 +22,7 @@ defmodule AshTailscale.MixProject do
           "README.md",
           "docs/live_view.md",
           "docs/deployment.md",
+          "docs/api.md",
           "docs/testing.md",
           "docs/systemd.md"
         ]

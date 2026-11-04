@@ -28,10 +28,10 @@ the guide explains when to use fresh HTTP requests instead.
 
 ## HTTP-only apps
 
-Use the same deployment boundary, add `AshTailscale.Plug` after existing browser
-session/CSRF protection, and pass `actor: Ash.PlugHelpers.get_actor(conn)` to Ash.
-See the plug API and the guide's [capability policy](docs/live_view.md#3-authorize-ash-actions).
-You can omit the LiveView bridge/socket/hook and dependency.
+Use the same deployment boundary and `AshTailscale.Plug`, passing
+`actor: Ash.PlugHelpers.get_actor(conn)` to Ash. Keep session/CSRF protection in
+browser pipelines; see [HTTP APIs](docs/api.md) for separate sessionless APIs and
+GraphQL. You can omit the LiveView bridge/socket/hook and dependency.
 
 ## References
 

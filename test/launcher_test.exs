@@ -67,6 +67,25 @@ defmodule AshTailscale.LauncherTest do
       assert response.headers["set-cookie"] =~ "secure"
       assert response.headers["set-cookie"] =~ "HttpOnly"
       assert Client.request(socket, "/live-demo", headers).status == 200
+
+      api_headers = [
+        {"content-type", "application/json"},
+        {"tailscale-app-capabilities", ~s({"example.com/cap/reports":[{"actions":["write"]}]})}
+        | headers
+      ]
+
+      response =
+        Client.request(
+          socket,
+          "POST",
+          "/api/reports",
+          api_headers,
+          ~s({"title":"API submission"})
+        )
+
+      assert response.status == 201
+      assert Jason.decode!(response.body)["login"] == "launcher@example.test"
+      refute Map.has_key?(response.headers, "set-cookie")
     after
       if Port.info(port) do
         Port.command(port, "stop\n")
