@@ -41,7 +41,7 @@ defmodule AshTailscale.MixProject do
 
   defp deps do
     [
-      {:ash, "~> 3.37.2"},
+      {:ash, "~> 3.38"},
       {:ash_authentication, "~> 4.15.0"},
       {:jason, "~> 1.4"},
       {:plug, "~> 1.18"},

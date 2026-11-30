@@ -371,7 +371,7 @@ The first milestone is simply:
 
 ## Research references and compatibility
 
-The implemented slice uses stable Ash **3.37.2**, Ash Authentication **4.15.0**,
+The implemented slice uses stable Ash **3.38.1**, Ash Authentication **4.15.0**,
 Phoenix **1.8.16** and Bandit **1.14.1**. Ash Authentication Phoenix is not needed.
 The Elixir requirement is `~> 1.18`; tests passed on Elixir **1.18.4 / OTP 28.5.0.3**
 and **1.20.4 / OTP 29.1.1**. See the lockfile and [validation notes](validation.md).
